@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA2313 Shop Product System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Shop Product System</h1>
+        <p class="subtitle">CA2313 | Product Management</p>
+
+        <form action="crud.php" method="post">
+            <div class="form-grid">
+                <div>
+                    <label for="id">Product ID</label>
+                    <input type="number" name="id" id="id" placeholder="Enter product ID">
+                </div>
+                <div>
+                    <label for="name">Product Name</label>
+                    <input type="text" name="name" id="name" placeholder="Enter product name" required>
+                </div>
+                <div>
+                    <label for="category">Category</label>
+                    <input type="text" name="category" id="category" placeholder="e.g. Food">
+                </div>
+                <div>
+                    <label for="price">Price</label>
+                    <input type="number" name="price" id="price" step="0.01" min="0.01" placeholder="e.g. 6.50" required>
+                </div>
+                <div>
+                    <label for="quantity">Quantity / Quantity to sell</label>
+                    <input type="number" name="quantity" id="quantity" min="0" placeholder="Enter quantity" required>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" name="action" value="createproduct">Insert</button>
+                <button type="submit" name="action" value="updateproduct">Update</button>
+                <button class="delete" type="submit" name="action" value="deleteproduct" formnovalidate>Delete</button>
+            </div>
+            <div class="button-group">
+                <button class="secondary" type="submit" name="action" value="readone" formnovalidate>Find by ID</button>
+                <button class="secondary" type="submit" name="action" value="readname" formnovalidate>Find by name</button>
+                <button class="secondary" type="submit" name="action" value="readall" formnovalidate>Read all</button>
+            </div>
+            <div class="button-group">
+                <button class="sell" type="submit" name="action" value="sellproduct" formnovalidate>Sell</button>
+                <button class="report" type="submit" name="action" value="report" formnovalidate>Report</button>
+            </div>
+        </form>
+
+        <p class="note">After Insert, Update, Delete, Find, Sell or Report, use your browser's Back button to return to this form.</p>
+
+        <iframe src="table.php" title="Products table"></iframe>
+    </div>
+</body>
+</html>
